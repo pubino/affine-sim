@@ -1,6 +1,6 @@
 # Affine Scaling Visualization
 
-Part of [Vanderbei's Java Simulations](https://github.com/pubino/vanderbei-apps) collection.
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
 
 A Java application for visualizing the affine scaling interior point method applied to structural optimization problems by Professor Robert Vanderbei, Princeton University.
 
