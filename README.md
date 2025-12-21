@@ -1,6 +1,6 @@
 # Affine Scaling Visualization
 
-A Java application for visualizing the affine scaling interior point method applied to structural optimization problems. Originally based on Robert Vanderbei's applet code from Princeton University.
+A Java application for visualizing the affine scaling interior point method applied to structural optimization problems by Professor Robert Vanderbei, Princeton University.
 
 ## Overview
 
