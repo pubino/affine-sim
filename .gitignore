@@ -1,0 +1,11 @@
+# Build outputs
+build/
+dist/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.DS_Store
