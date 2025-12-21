@@ -2,25 +2,21 @@ package affine_animate;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 import java.awt.image.*;
 import java.util.*;
 import java.io.*;
-import java.net.*;
 import java.text.*;
 
 import myutil.*;
 import myutil.Format;
 
-public class Affine extends Applet implements ActionListener
+public class Affine extends Panel implements ActionListener, SimApp
 {
     Button solveButton, stopButton;
     TextField STEPLEN;
     Choice FILENAME;
     TextField STRENGTH;
     TextArea outputArea;
-    URL codebase;
-
     AffineCanvas ac;
 
         public static void main(String[] args) {
@@ -29,11 +25,6 @@ public class Affine extends Applet implements ActionListener
 
     public void init()
     {
-	try {
-	    codebase = getCodeBase();
-	} catch (NullPointerException e) {
-	    codebase = null;  // Running standalone
-	}
         setLayout(new FlowLayout(FlowLayout.LEFT));
         setBackground(Color.gray);
 
@@ -73,6 +64,10 @@ public class Affine extends Applet implements ActionListener
 
         validate();
         setVisible(true);
+    }
+
+    public void start() {
+        // No-op: simulation starts via Solve button
     }
 
     void clearOutput() {
@@ -132,8 +127,6 @@ class AffineCanvas extends Canvas implements Runnable
     int paint_flag=0;
     Graphics g;
 
-    URL codebase;
-
     public AffineCanvas(Affine parent)
     {
 	this.parent = parent;
@@ -148,8 +141,6 @@ class AffineCanvas extends Canvas implements Runnable
 	steplen = SL.atof(parent.STEPLEN.getText());
 	strength = SL.atof(parent.STRENGTH.getText());
 	filename = parent.FILENAME.getSelectedItem();
-	codebase = parent.codebase;
-	System.out.println("codebase = "+codebase);
 
         genprob(steplen, strength, filename);
 
@@ -273,12 +264,10 @@ class AffineCanvas extends Canvas implements Runnable
 
        DataInputStream in;
        try {
-           // Try loading from classpath first (for JAR deployment)
+           // Load from classpath (for JAR deployment)
            InputStream is = getClass().getResourceAsStream("/affine_animate/" + filename);
            if (is == null) {
-               // Fall back to URL loading (for applet deployment)
-               URL url = new URL(codebase + "affine_animate/" + filename);
-               is = url.openStream();
+               throw new IOException("Resource not found: /affine_animate/" + filename);
            }
            in = new DataInputStream(is);
        }
