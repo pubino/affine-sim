@@ -13,17 +13,18 @@ import myutil.*;
 import myutil.Format;
 
 public class Affine extends Applet implements ActionListener
-{	
+{
     Button solveButton, stopButton;
     TextField STEPLEN;
     Choice FILENAME;
     TextField STRENGTH;
+    TextArea outputArea;
     URL codebase;
 
     AffineCanvas ac;
 
         public static void main(String[] args) {
-                new AppletFrame(new Affine(), 620, 800);
+                new AppletFrame(new Affine(), 620, 950);
         }
 
     public void init()
@@ -64,8 +65,22 @@ public class Affine extends Applet implements ActionListener
         ac = new AffineCanvas(this);
         add(ac);
         ac.setSize(600,600);
+
+        outputArea = new TextArea("", 8, 70, TextArea.SCROLLBARS_VERTICAL_ONLY);
+        outputArea.setEditable(false);
+        outputArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        add(outputArea);
+
         validate();
         setVisible(true);
+    }
+
+    void clearOutput() {
+        outputArea.setText("");
+    }
+
+    void appendOutput(String text) {
+        outputArea.append(text + "\n");
     }
 
     public void stop()
@@ -78,9 +93,10 @@ public class Affine extends Applet implements ActionListener
 	    double steplen, strength;
 	    String filename;
 	    if (e.getSource() == solveButton) {
+		clearOutput();
 		ac.stop();
     		ac.start();
-            } else if (e.getSource() == stopButton) { 
+            } else if (e.getSource() == stopButton) {
     		ac.stop();
             }
     }
@@ -168,42 +184,19 @@ class AffineCanvas extends Canvas implements Runnable
        for (jj=0; jj<n; jj++) {
           wt += obj[jj]*force[jj];
        }
-       System.out.println("Minimum Weight = "+Format.floating(12,5,wt));
-       System.out.println("");
+       parent.appendOutput("Minimum Weight = "+Format.floating(12,5,wt));
+       parent.appendOutput("");
 
-       /*******************************************************************
-       *   Compress solution
-       *******************************************************************/
-
-       /*
-       jj = 0;
-       for (j=0; j<nmembers; j++) {
-          if ( force[jj] > 1.0e-3 && force[jj+1] > 1.0e-3 ) {
-	     System.out.println(
-		 "posible error: force["+
-		 jj+"] = "+
-		 force[jj]+", force["+
-		 (jj+1)+"] = "+
-		 force[jj+1]); 
-          }
-          force[j] = force[jj] - force[jj+1];
-          obj[j]   = obj[jj];
-          jj += 2;
-       }
-       */
-    
        /*******************************************************************
        *   Print solution
        *******************************************************************/
 
-       if (nz < NZ) {
-          for (j=0; j<nmembers; j++) {
-             System.out.println(
-		 "force["+
-		 Format.floating(3,0,endpt1[j])+"]["+
-		 Format.floating(3,0,endpt2[j])+"] = "+
-		 Format.floating(10,5,force[2*j]-force[2*j+1]));
-          }
+       for (j=0; j<nmembers; j++) {
+          parent.appendOutput(
+              "force["+
+              Format.floating(3,0,endpt1[j])+"]["+
+              Format.floating(3,0,endpt2[j])+"] = "+
+              Format.floating(10,5,force[2*j]-force[2*j+1]));
        }
        animate = null;
     }
