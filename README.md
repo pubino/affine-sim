@@ -107,7 +107,3 @@ At each iteration, the algorithm:
 2. Projects the gradient onto the feasible direction
 3. Takes a step of length α (step length parameter) toward optimality
 4. Repeats until convergence
-
-## License
-
-Based on original work by Robert Vanderbei, Princeton University.
