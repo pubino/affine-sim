@@ -1,5 +1,19 @@
 # Affine Scaling Visualization
 
+[Run in your browser](https://pubino.github.io/affine-sim/).
+
+The browser port includes all eight Java structure files. It uses the same
+tension and compression variables, artificial-variable penalty, sparse
+normal equations, and stopping rule. The final display shows the last
+iterate Java paints. **Strength** changes member thickness, and **Step**
+advances the optimizer by one displayed iteration.
+
+Preview with `docker-compose up --build preview` on http://localhost:8000.
+Run the Java comparison, Python checks, and Chromium tests with
+`docker-compose run --build --rm test`. Run the JavaScript checks with
+`docker-compose run --build --rm js-check`.
+
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#affine-sim).
 
 A Java application for visualizing the affine scaling interior point method applied to structural optimization problems by Professor Robert Vanderbei, Princeton University.

@@ -9,3 +9,10 @@ dist/
 *.swp
 *.swo
 .DS_Store
+
+# Browser build and local development
+.env*
+node_modules/
+__pycache__/
+*.db
+.venv/
